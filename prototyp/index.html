@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sale do nauki - rezerwacja</title>
-  <link rel="stylesheet" href="wyglad/wyglad.css?wersja=0.0.1">
+  <link rel="stylesheet" href="wyglad/wyglad.css?wersja=0.1.0">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -16,6 +24,8 @@
         <a href="#/" data-ekran="start">Start</a>
         <span class="separator" aria-hidden="true">|</span>
         <a href="#/sale" data-ekran="sale">Sale</a>
+        <span class="separator" aria-hidden="true">|</span>
+        <a href="#/budynek" data-ekran="budynek">Budynek 3D</a>
         <span class="separator" aria-hidden="true">|</span>
         <a href="#/moje" data-ekran="moje">Moje rezerwacje</a>
       </nav>
@@ -35,6 +45,6 @@
     </form>
   </dialog>
 
-  <script src="skrypty/aplikacja.js?wersja=0.0.1"></script>
+  <script src="skrypty/aplikacja.js?wersja=0.0.8"></script>
 </body>
 </html>

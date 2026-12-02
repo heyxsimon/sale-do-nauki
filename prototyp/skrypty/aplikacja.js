@@ -7,12 +7,14 @@
   let OTWARCIE = 8, ZAMKNIECIE = 20;
   let SALE = [];
   let ZAJETE = [];
+  let PIETRA = 6, OBIEKT = '';  // kondygnacje: parter + 5 pięter
   let moje = wczytajMoje();
 
   const tresc = document.getElementById('tresc');
   const okno = document.getElementById('okno');
   const szeroki = window.matchMedia('(min-width: 900px)');
   let poprzedniWidok = '';
+  let scena3d = null, sprzatanie = null;
 
   // Narzędzia
   const dwieCyfry = (liczba) => String(liczba).padStart(2, '0');
@@ -42,7 +44,10 @@
     try { localStorage.setItem(KLUCZ_PAMIECI, JSON.stringify(moje)); } catch (blad) { }
   }
   const salaPoId = (id) => SALE.find((sala) => sala.id === id);
-  const nazwaSali = (sala) => `Sala ${sala.numer}`;
+  const nazwaSali = (sala) => sala.nazwa || `Sala ${sala.numer}`;
+  const nazwaSkrzydla = (sala) => (sala.skrzydlo === 'AU' ? 'Blok auli' : `Skrzydło ${sala.skrzydlo}`);
+  const nazwaPietra = (poziom) => (poziom === 0 ? 'parter' : `${poziom}. piętro`);
+  const wielka = (tekst) => tekst.charAt(0).toUpperCase() + tekst.slice(1);
 
   // Zajętość sal
   function godzinySali(sala, data) {
@@ -88,9 +93,53 @@
     if (!(od >= OTWARCIE && od < ZAMKNIECIE)) od = wartosci.od;
     if (!(dokad > od && dokad <= ZAMKNIECIE)) dokad = Math.min(od + 1, ZAMKNIECIE);
     if (!(osoby >= 1)) osoby = wartosci.osoby;
-    return { data, od, do: dokad, osoby };
+    const szukaj = (parametry.get('szukaj') || '').slice(0, 60);
+    const wyp = (parametry.get('wyp') || '').split(',').filter((nazwa) => WYPOSAZENIE.includes(nazwa));
+    const skrzydlo = Object.keys(SKRZYDLA_FILTRA).includes(parametry.get('skrzydlo')) ? parametry.get('skrzydlo') : '';
+    let poziom = parametry.get('poziom') || '';
+    if (!(/^\d$/.test(poziom) && Number(poziom) < PIETRA)) poziom = '';
+    return { data, od, do: dokad, osoby, szukaj, wyp, wolne: parametry.get('wolne') === '1', skrzydlo, poziom };
   }
-  const adresFiltra = (filtr) => `?data=${filtr.data}&od=${filtr.od}&do=${filtr.do}&osoby=${filtr.osoby}`;
+  function adresFiltra(filtr) {
+    let adres = `?data=${filtr.data}&od=${filtr.od}&do=${filtr.do}&osoby=${filtr.osoby}`;
+    if (filtr.szukaj) adres += '&szukaj=' + encodeURIComponent(filtr.szukaj);
+    if (filtr.wyp.length) adres += '&wyp=' + encodeURIComponent(filtr.wyp.join(','));
+    if (filtr.wolne) adres += '&wolne=1';
+    if (filtr.skrzydlo) adres += '&skrzydlo=' + filtr.skrzydlo;
+    if (filtr.poziom !== '') adres += '&poziom=' + filtr.poziom;
+    return adres;
+  }
+
+  // Wyszukiwarka: nazwa lub numer sali, skrzydło, piętro, wyposażenie
+  const SKRZYDLA_FILTRA = { A: 'Skrzydło A', B: 'Skrzydło B', C: 'Skrzydło C', D: 'Skrzydło D', AU: 'Aule' };
+  const KOLEJNOSC_WYPOSAZENIA = ['projektor', 'ekran', 'komputery', 'tablica', 'flipchart', 'stoły grupowe', 'nagłośnienie',
+    'klimatyzacja', 'cicha strefa', 'dostęp dla osób z niepełnosprawnościami'];
+  let WYPOSAZENIE = [];
+  const normalizuj = (tekst) => String(tekst).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
+  function pasujeDoWyszukiwania(sala, filtr) {
+    const fraza = normalizuj(filtr.szukaj);
+    if (fraza && ![nazwaSali(sala), sala.numer, nazwaSkrzydla(sala)].some((tekst) => normalizuj(tekst).includes(fraza))) return false;
+    if (filtr.skrzydlo && sala.skrzydlo !== filtr.skrzydlo) return false;
+    if (filtr.poziom !== '' && sala.poziom !== Number(filtr.poziom)) return false;
+    return filtr.wyp.every((nazwa) => sala.wyposazenie.includes(nazwa));
+  }
+  // Sale spełniające wyszukiwanie i filtry, z oceną dostępności; wolne na początku
+  function znajdzSale(sale, filtr, porzadek) {
+    return sale.filter((sala) => pasujeDoWyszukiwania(sala, filtr))
+      .map((sala) => ({ sala, ocena: ocenSale(sala, filtr) }))
+      .filter((wiersz) => !filtr.wolne || wiersz.ocena.pasuje)
+      .sort((pierwszy, drugi) => (drugi.ocena.pasuje - pierwszy.ocena.pasuje) || porzadek(pierwszy.sala, drugi.sala));
+  }
+  function ustawWartosciFiltra(filtr) {
+    const formularz = document.getElementById('filtr');
+    if (!formularz) return;
+    const pola = formularz.elements;
+    const ustaw = (pole, wartosc) => { if (pole && pole !== document.activeElement && String(pole.value) !== String(wartosc)) pole.value = wartosc; };
+    ['data', 'od', 'do', 'osoby', 'szukaj', 'skrzydlo', 'poziom'].forEach((nazwa) => ustaw(pola[nazwa], filtr[nazwa]));
+    pola.wolne.checked = filtr.wolne;
+    formularz.querySelectorAll('input[name="wyp"]').forEach((pole) => { pole.checked = filtr.wyp.includes(pole.value); });
+    formularz.querySelector('.wyposazenie-filtr summary').textContent = 'Wyposażenie' + (filtr.wyp.length ? ` (${filtr.wyp.length})` : '');
+  }
 
   // Nawigacja
   function trasa() {
@@ -100,7 +149,7 @@
   }
   function ustawNawigacje(czesci) {
     const pierwsza = czesci[0] || '';
-    const ekran = pierwsza === '' ? 'start' : (pierwsza === 'moje' || pierwsza === 'potwierdzenie') ? 'moje' : 'sale';
+    const ekran = pierwsza === '' ? 'start' : (pierwsza === 'moje' || pierwsza === 'potwierdzenie') ? 'moje' : pierwsza === 'budynek' ? 'budynek' : 'sale';
     document.querySelectorAll('nav a').forEach((link) => {
       if (link.dataset.ekran === ekran) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     });
@@ -119,8 +168,10 @@
       return;
     }
     poprzedniWidok = widok;
+    if (sprzatanie) { sprzatanie(); sprzatanie = null; }
     let kod;
     if (pierwsza === '') kod = widokStart();
+    else if (pierwsza === 'budynek') kod = widokBudynek();
     else if (pierwsza === 'sale') kod = widokSale(biezaca, null);
     else if (pierwsza === 'sala' && salaPoId(biezaca.czesci[1])) kod = widokSale(biezaca, biezaca.czesci[1]);
     else if (pierwsza === 'rezerwacja') kod = widokFormularz(biezaca);
@@ -131,6 +182,7 @@
     window.scrollTo(0, 0);
     if (document.getElementById('filtr')) pokazWyniki();
     if (document.getElementById('formularz-rezerwacji')) przygotujFormularz();
+    if (document.getElementById('scena')) { odswiezBudynek(); zamontujScene(); }
   }
 
   // Ekran startowy
@@ -146,12 +198,13 @@
     if (najblizsza) {
       const sala = salaPoId(najblizsza.sala);
       ramka = `<section class="ramka" aria-labelledby="najblizsza"><h2 id="najblizsza">Najbliższa rezerwacja</h2>
-        <p>${bezpieczny(nazwaSali(sala))} | ${bezpieczny(sala.budynek)}<br>${bezpieczny(opisDaty(najblizsza.data))}, ${zakresPelny(najblizsza.od, najblizsza.do)} | ${najblizsza.osoby} os.</p></section>`;
+        <p>${bezpieczny(nazwaSali(sala))} | ${bezpieczny(nazwaSkrzydla(sala))}<br>${bezpieczny(opisDaty(najblizsza.data))}, ${zakresPelny(najblizsza.od, najblizsza.do)} | ${najblizsza.osoby} os.</p></section>`;
     }
     return `<h1>Znajdź wolną salę do nauki</h1>
       <p class="przygaszony">Sprawdź, które sale są wolne o danej porze, i zarezerwuj jedną dla swojej grupy.</p>
       <div class="start">
         <a class="przycisk glowny duzy" href="#/sale">Znajdź wolną salę</a>
+        <a class="przycisk duzy" href="#/budynek">Zobacz budynek w 3D</a>
         <a class="przycisk duzy" href="#/moje">Moje rezerwacje${moje.length ? ` (${nadchodzace().length})` : ''}</a>
         ${ramka}
       </div>`;
@@ -176,8 +229,15 @@
     for (let godzina = od; godzina <= dokad; godzina++) kod += `<option value="${godzina}"${godzina === wybrana ? ' selected' : ''}>${pelnaGodzina(godzina)}</option>`;
     return kod;
   }
-  function budujFiltr(filtr) {
-    return `<form id="filtr" class="filtr" aria-label="Wyszukiwanie sali" novalidate>
+  function budujFiltr(filtr, zPietrem) {
+    const opcje = (wartosci, wybrana) => wartosci.map(([wartosc, tekst]) =>
+      `<option value="${wartosc}"${String(wartosc) === String(wybrana) ? ' selected' : ''}>${bezpieczny(tekst)}</option>`).join('');
+    const skrzydla = opcje([['', 'wszystkie'], ...Object.entries(SKRZYDLA_FILTRA)], filtr.skrzydlo);
+    const pietra = opcje([['', 'wszystkie'], ...Array.from({ length: PIETRA }, (_, p) => [p, nazwaPietra(p)])], filtr.poziom);
+    const wyposazenie = WYPOSAZENIE.map((nazwa) => `<label class="wybor"><input type="checkbox" name="wyp" value="${bezpieczny(nazwa)}"${filtr.wyp.includes(nazwa) ? ' checked' : ''}> <span>${bezpieczny(nazwa)}</span></label>`).join('');
+    return `<form id="filtr" class="filtr" role="search" aria-label="Wyszukiwanie sali" novalidate>
+      <div class="pole pole-szukaj"><label for="filtr-szukaj">Szukaj sali:</label>
+        <input type="search" id="filtr-szukaj" name="szukaj" value="${bezpieczny(filtr.szukaj)}" placeholder="np. 212 albo Aula" autocomplete="off"></div>
       <div class="pole"><label for="filtr-data">Data:</label>
         <input type="date" id="filtr-data" name="data" value="${filtr.data}" min="${dzisiaj()}"></div>
       <div class="wiersz">
@@ -185,7 +245,15 @@
         <div class="pole"><label for="filtr-do">Do:</label><select id="filtr-do" name="do">${opcjeGodzin(OTWARCIE + 1, ZAMKNIECIE, filtr.do)}</select></div>
       </div>
       <div class="pole"><label for="filtr-osoby">Liczba osób:</label>
-        <input type="number" id="filtr-osoby" name="osoby" min="1" max="50" inputmode="numeric" value="${filtr.osoby}"></div>
+        <input type="number" id="filtr-osoby" name="osoby" min="1" max="200" inputmode="numeric" value="${filtr.osoby}"></div>
+      <div class="pole"><label for="filtr-skrzydlo">Skrzydło:</label><select id="filtr-skrzydlo" name="skrzydlo">${skrzydla}</select></div>
+      ${zPietrem ? `<div class="pole"><label for="filtr-poziom">Piętro:</label><select id="filtr-poziom" name="poziom">${pietra}</select></div>` : ''}
+      <label class="wybor"><input type="checkbox" name="wolne" value="1"${filtr.wolne ? ' checked' : ''}> Tylko wolne</label>
+      <button type="button" class="przycisk maly" data-wyczysc-filtr>Wyczyść filtry</button>
+      <details class="wyposazenie-filtr"${filtr.wyp.length ? ' open' : ''}>
+        <summary>Wyposażenie${filtr.wyp.length ? ` (${filtr.wyp.length})` : ''}</summary>
+        <div class="opcje">${wyposazenie}</div>
+      </details>
     </form>`;
   }
 
@@ -200,7 +268,7 @@
     }
     ustawTytul('Sale');
     return `<h1>Znajdź salę</h1>
-      ${budujFiltr(filtr)}
+      ${budujFiltr(filtr, true)}
       <p id="licznik" class="licznik" aria-live="polite"></p>
       <div class="uklad" id="wyniki"></div>`;
   }
@@ -216,14 +284,14 @@
     const pojemnik = document.getElementById('wyniki');
     if (!pojemnik) return;
     const filtr = odczytajFiltr(biezaca.parametry);
-    const formularz = document.getElementById('filtr');
-    if (formularz) { formularz.data.value = filtr.data; formularz.od.value = filtr.od; formularz.do.value = filtr.do; formularz.osoby.value = filtr.osoby; }
-    const wiersze = SALE.map((sala) => ({ sala, ocena: ocenSale(sala, filtr) }))
-      .sort((pierwszy, drugi) => (drugi.ocena.pasuje - pierwszy.ocena.pasuje) || (pierwszy.sala.pojemnosc - drugi.sala.pojemnosc));
+    ustawWartosciFiltra(filtr);
+    const wiersze = znajdzSale(SALE, filtr, (pierwsza, druga) => pierwsza.pojemnosc - druga.pojemnosc);
     const pasujace = wiersze.filter((wiersz) => wiersz.ocena.pasuje).length;
-    document.getElementById('licznik').textContent = pasujace
-      ? `Wolne sale: ${pasujace} z ${SALE.length}`
-      : 'Brak wolnych sal w tych godzinach. Zmień godziny, datę lub liczbę osób.';
+    document.getElementById('licznik').textContent = !wiersze.length
+      ? 'Brak sal spełniających wyszukiwanie i filtry. Zmień nazwę lub wyczyść filtry.'
+      : pasujace
+        ? `Wolne sale: ${pasujace} z ${wiersze.length}`
+        : `Znalezione sale: ${wiersze.length}, ale żadna nie jest wolna w tych godzinach. Zmień godziny, datę lub liczbę osób.`;
 
     let wybrana = biezaca.czesci[0] === 'sala' ? biezaca.czesci[1] : null;
     if (szeroki.matches && !wybrana && wiersze.length) wybrana = (wiersze.find((wiersz) => wiersz.ocena.pasuje) || wiersze[0]).sala.id;
@@ -231,13 +299,13 @@
     const pozycje = wiersze.map(({ sala, ocena }) => `
       <li><a class="sala ${ocena.klasa}" href="#/sala/${sala.id}${adresFiltra(filtr)}"${szeroki.matches && sala.id === wybrana ? ' aria-current="true"' : ''}>
         <span class="tekst">
-          <span class="nazwa">${bezpieczny(nazwaSali(sala))}<span class="szeroki"> | ${bezpieczny(sala.budynek)}</span></span>
+          <span class="nazwa">${bezpieczny(nazwaSali(sala))}<span class="szeroki"> | ${bezpieczny(nazwaSkrzydla(sala))}, ${bezpieczny(nazwaPietra(sala.poziom))}</span></span>
           <span class="opis"><span class="szeroki">do ${sala.pojemnosc} os. | </span>${bezpieczny(ocena.tekst)}</span>
         </span>
         <span class="strzalka" aria-hidden="true">&gt;</span>
       </a></li>`).join('');
 
-    let kod = `<ul class="lista" aria-label="Sale">${pozycje}</ul>`;
+    let kod = `<ul class="lista" aria-label="Sale">${pozycje || '<li class="przygaszony">Nie znaleziono sal.</li>'}</ul>`;
     if (szeroki.matches && wybrana) kod += `<section class="szczegoly ramka" aria-label="Szczegóły sali">${budujSzczegoly(salaPoId(wybrana), filtr, true)}</section>`;
     pojemnik.innerHTML = kod;
   }
@@ -245,23 +313,151 @@
   function budujSzczegoly(sala, filtr, zTytulem) {
     const adres = `?sala=${sala.id}&data=${filtr.data}&od=${filtr.od}&do=${filtr.do}&osoby=${filtr.osoby}`;
     return `${zTytulem ? `<h2>${bezpieczny(nazwaSali(sala))}</h2>` : ''}
-      <p>${bezpieczny(sala.budynek)}, ${bezpieczny(sala.pietro)} | do ${sala.pojemnosc} osób</p>
+      <p>${bezpieczny(nazwaSkrzydla(sala))}, ${bezpieczny(nazwaPietra(sala.poziom))} | do ${sala.pojemnosc} osób</p>
       <p>${sala.wyposazenie.map(bezpieczny).join(' | ')}</p>
       <h3>Plan zajętości: ${bezpieczny(opisDaty(filtr.data))}</h3>
       ${budujPlan(sala, filtr.data, filtr.od, filtr.do)}
-      <div class="przyciski"><a class="przycisk glowny" href="#/rezerwacja${adres}">Zarezerwuj salę</a></div>`;
+      <div class="przyciski"><a class="przycisk glowny" href="#/rezerwacja${adres}">Zarezerwuj salę</a>
+        <a class="przycisk" href="#/budynek${adresFiltra(filtr)}&pietro=${sala.poziom}&sala=${sala.id}">Pokaż w budynku 3D</a></div>`;
+  }
+
+  // Budynek 3D
+  function stanBudynku() {
+    const biezaca = trasa();
+    const sala = salaPoId(biezaca.parametry.get('sala') || '') || null;
+    let pietro = parseInt(biezaca.parametry.get('pietro'), 10);
+    if (sala) pietro = sala.poziom;
+    if (!(pietro >= 0 && pietro < PIETRA)) pietro = 0;
+    return { filtr: filtrBudynku(), pietro, sala };
+  }
+  // W budynku piętro wybiera się przyciskami, więc filtr piętra z listy sal nie obowiązuje.
+  const filtrBudynku = () => Object.assign(odczytajFiltr(trasa().parametry), { poziom: '' });
+  function stanSaliW3D(sala) {
+    const filtr = filtrBudynku();
+    const ocena = ocenSale(sala, filtr);
+    if (!pasujeDoWyszukiwania(sala, filtr) || (filtr.wolne && !ocena.pasuje)) return { pasuje: false, klasa: 'ukryta', tekst: 'poza filtrem' };
+    return ocena;
+  }
+  const adresBudynku = (stan) => `#/budynek${adresFiltra(stan.filtr)}&pietro=${stan.pietro}${stan.sala ? '&sala=' + stan.sala.id : ''}`;
+
+  function ustawBudynek(zmiany) {
+    const stan = Object.assign(stanBudynku(), zmiany);
+    if (stan.sala) stan.pietro = stan.sala.poziom;
+    history.replaceState(null, '', adresBudynku(stan));
+    odswiezBudynek();
+  }
+
+  function widokBudynek() {
+    ustawTytul('Budynek 3D');
+    const { filtr } = stanBudynku();
+    const przyciski = Array.from({ length: PIETRA }, (_, i) => PIETRA - 1 - i).map((p) =>
+      `<button type="button" class="pietro" data-pietro="${p}" aria-pressed="false" aria-label="${wielka(nazwaPietra(p))}">${p === 0 ? 'P' : p}</button>`).join('');
+    return `<h1>Budynek w 3D</h1>
+      <p class="przygaszony">${bezpieczny(OBIEKT)}. Wybierz piętro i kliknij salę. Kolor pokazuje, czy sala jest wolna w wybranych godzinach.</p>
+      ${budujFiltr(filtr, false)}
+      <div class="budynek">
+        <div class="scena" id="scena">
+          <div class="winda" role="group" aria-label="Piętro">${przyciski}</div>
+          <ul class="legenda" aria-label="Legenda kolorów">
+            <li><span class="kolor wolna"></span>wolna</li><li><span class="kolor zajeta"></span>zajęta</li>
+            <li><span class="kolor mala"></span>za mała</li><li><span class="kolor ukryta"></span>poza filtrem</li>
+            <li><span class="kolor inne"></span>WC / klatka</li>
+          </ul>
+          <p class="scena-pomoc">Przeciągnij: obrót | kółko: przybliżenie (numery sal) | prawy przycisk: przesunięcie</p>
+        </div>
+        <div class="budynek-panel">
+          <p id="licznik" class="licznik" aria-live="polite"></p>
+          <section id="wybrana-sala" class="ramka" aria-live="polite"></section>
+          <h2 class="naglowek-listy" id="naglowek-listy">Sale na tym piętrze</h2>
+          <ul class="lista lista-przewijana" id="lista-pietra" tabindex="0" aria-labelledby="naglowek-listy"></ul>
+          <p class="podpowiedz">Bryła według zdjęcia lotniczego, układ sal w środku jest poglądowy.</p>
+        </div>
+      </div>`;
+  }
+
+  function budujWybrana(sala, filtr) {
+    const ocena = ocenSale(sala, filtr);
+    const zapytanie = `?sala=${sala.id}&data=${filtr.data}&od=${filtr.od}&do=${filtr.do}&osoby=${filtr.osoby}`;
+    return `<h2>${bezpieczny(nazwaSali(sala))}</h2>
+      <p>${bezpieczny(nazwaSkrzydla(sala))}, ${bezpieczny(nazwaPietra(sala.poziom))} | do ${sala.pojemnosc} osób</p>
+      <p>${sala.wyposazenie.map(bezpieczny).join(' | ')}</p>
+      <p class="stan-sali ${ocena.klasa}">${bezpieczny(ocena.tekst)} (${bezpieczny(opisDaty(filtr.data))})</p>
+      <div class="przyciski">
+        <a class="przycisk glowny" href="#/rezerwacja${zapytanie}">Zarezerwuj salę</a>
+        <a class="przycisk" href="#/sala/${sala.id}${adresFiltra(filtr)}">Plan dnia</a>
+      </div>`;
+  }
+
+  function odswiezBudynek() {
+    const { filtr, pietro, sala } = stanBudynku();
+    ustawWartosciFiltra(filtr);
+    document.querySelectorAll('[data-pietro]').forEach((przycisk) =>
+      przycisk.setAttribute('aria-pressed', String(Number(przycisk.dataset.pietro) === pietro)));
+
+    // Szukanie po nazwie obejmuje cały budynek, filtry bez nazwy tylko bieżące piętro.
+    const szukanie = normalizuj(filtr.szukaj) !== '';
+    const wiersze = znajdzSale(szukanie ? SALE : SALE.filter((s) => s.poziom === pietro), filtr,
+      (pierwsza, druga) => (pierwsza.poziom - druga.poziom) || pierwsza.numer.localeCompare(druga.numer));
+    const pasujace = wiersze.filter((wiersz) => wiersz.ocena.pasuje).length;
+    document.getElementById('naglowek-listy').textContent = szukanie ? 'Wyniki wyszukiwania (cały budynek)' : 'Sale na tym piętrze';
+    document.getElementById('licznik').textContent = szukanie
+      ? `Znalezione sale: ${wiersze.length}, wolne: ${pasujace}`
+      : `${wielka(nazwaPietra(pietro))}: wolne sale ${pasujace} z ${wiersze.length}`;
+    document.getElementById('lista-pietra').innerHTML = wiersze.map(({ sala: s, ocena }) => `
+      <li><button type="button" class="sala ${ocena.klasa}" data-sala3d="${s.id}" aria-pressed="${!!sala && sala.id === s.id}">
+        <span class="kolor ${ocena.klasa}" aria-hidden="true"></span>
+        <span class="tekst"><span class="nazwa">${bezpieczny(nazwaSali(s))} | ${bezpieczny(nazwaSkrzydla(s))}${szukanie ? ', ' + bezpieczny(nazwaPietra(s.poziom)) : ''}</span>
+          <span class="opis">do ${s.pojemnosc} os. | ${bezpieczny(ocena.tekst)}</span></span>
+      </button></li>`).join('') || `<li class="przygaszony">${szukanie ? 'Nie znaleziono sali o tej nazwie.' : 'Na tym piętrze nie ma sal spełniających filtry.'}</li>`;
+    const lista = document.getElementById('lista-pietra');
+    const zaznaczona = sala && lista.querySelector(`[data-sala3d="${sala.id}"]`);
+    if (zaznaczona) lista.scrollTop = zaznaczona.offsetTop - (lista.clientHeight - zaznaczona.offsetHeight) / 2;
+    document.getElementById('wybrana-sala').innerHTML = sala
+      ? budujWybrana(sala, filtr)
+      : '<p class="przygaszony">Kliknij salę na modelu albo na liście.</p>';
+
+    if (scena3d) {
+      scena3d.odswiezStan();
+      scena3d.ustawPietro(pietro);
+      scena3d.zaznacz(sala ? sala.id : null);
+    }
+  }
+
+  function zamontujScene() {
+    const pojemnik = document.getElementById('scena');
+    let anulowano = false;
+    sprzatanie = () => { anulowano = true; if (scena3d) { scena3d.zniszcz(); scena3d = null; } };
+    pojemnik.classList.add('laduje');
+    import(new URL('skrypty/budynek3d.js?wersja=0.0.6', document.baseURI).href)
+      .then((modul) => {
+        if (anulowano) return;
+        const stan = stanBudynku();
+        scena3d = modul.zamontuj(pojemnik, {
+          sale: SALE, pietra: PIETRA, pietro: stan.pietro, wybrana: stan.sala ? stan.sala.id : null,
+          stanSali: stanSaliW3D,
+          naWybor: (id) => ustawBudynek({ sala: id ? salaPoId(id) : null }),
+          naPietro: (n) => ustawBudynek({ pietro: n, sala: null }),
+        });
+      })
+      .catch((blad) => {
+        if (anulowano) return;
+        console.error(blad);
+        pojemnik.insertAdjacentHTML('beforeend', `<p class="scena-blad">Nie udało się uruchomić widoku 3D.
+          Potrzebny jest internet (biblioteka three.js) i przeglądarka z WebGL. Sale z tego piętra są na liście.</p>`);
+      })
+      .finally(() => pojemnik.classList.remove('laduje'));
   }
 
   function zmianaFiltra() {
-    const formularz = document.getElementById('filtr');
+    const dane = new FormData(document.getElementById('filtr'));
     const parametry = new URLSearchParams();
-    parametry.set('data', formularz.data.value || '');
-    parametry.set('od', formularz.od.value);
-    parametry.set('do', formularz.do.value);
-    parametry.set('osoby', formularz.osoby.value);
+    ['data', 'od', 'do', 'osoby', 'szukaj', 'skrzydlo', 'poziom'].forEach((nazwa) => parametry.set(nazwa, dane.get(nazwa) || ''));
+    parametry.set('wyp', dane.getAll('wyp').join(','));
+    if (dane.get('wolne')) parametry.set('wolne', '1');
     const filtr = odczytajFiltr(parametry);
     if (filtr.do <= filtr.od) filtr.do = Math.min(filtr.od + 1, ZAMKNIECIE);
     const biezaca = trasa();
+    if (biezaca.czesci[0] === 'budynek') { ustawBudynek({ filtr }); return; }
     const poczatek = biezaca.czesci[0] === 'sala' ? `#/sala/${biezaca.czesci[1]}` : '#/sale';
     history.replaceState(null, '', poczatek + adresFiltra(filtr));
     pokazWyniki();
@@ -273,7 +469,10 @@
     const filtr = odczytajFiltr(biezaca.parametry);
     const idSali = biezaca.parametry.get('sala') || '';
     const budynki = {};
-    SALE.forEach((sala) => { (budynki[sala.budynek] = budynki[sala.budynek] || []).push(sala); });
+    SALE.forEach((sala) => {
+      const grupa = `${wielka(nazwaPietra(sala.poziom))}, ${nazwaSkrzydla(sala).toLowerCase()}`;
+      (budynki[grupa] = budynki[grupa] || []).push(sala);
+    });
     const opcjeSal = '<option value="">wybierz salę</option>' + Object.keys(budynki).map((budynek) =>
       `<optgroup label="${bezpieczny(budynek)}">${budynki[budynek].map((sala) =>
         `<option value="${sala.id}"${sala.id === idSali ? ' selected' : ''}>${bezpieczny(nazwaSali(sala))} (do ${sala.pojemnosc} os.)</option>`).join('')}</optgroup>`).join('');
@@ -390,7 +589,7 @@
     const sala = salaPoId(rezerwacja.sala);
     return `<h1>Rezerwacja zapisana</h1>
       <section class="ramka" aria-labelledby="zapisana">
-        <h2 id="zapisana">${bezpieczny(nazwaSali(sala))} | ${bezpieczny(sala.budynek)}, ${bezpieczny(sala.pietro)}</h2>
+        <h2 id="zapisana">${bezpieczny(nazwaSali(sala))} | ${bezpieczny(nazwaSkrzydla(sala))}, ${bezpieczny(nazwaPietra(sala.poziom))}</h2>
         <p>${bezpieczny(opisDaty(rezerwacja.data))}, ${zakresPelny(rezerwacja.od, rezerwacja.do)} | ${rezerwacja.osoby} os.</p>
         <p class="przygaszony">Rezerwację możesz anulować w zakładce Moje rezerwacje.</p>
         <div class="przyciski">
@@ -404,7 +603,7 @@
   function kartaRezerwacji(rezerwacja, moznaAnulowac) {
     const sala = salaPoId(rezerwacja.sala);
     return `<li class="ramka rezerwacja">
-      <div><strong>${bezpieczny(nazwaSali(sala))}</strong> | ${bezpieczny(sala.budynek)}<br>
+      <div><strong>${bezpieczny(nazwaSali(sala))}</strong> | ${bezpieczny(nazwaSkrzydla(sala))}<br>
         ${bezpieczny(opisDaty(rezerwacja.data))}, ${zakresPelny(rezerwacja.od, rezerwacja.do)} | ${rezerwacja.osoby} os.</div>
       ${moznaAnulowac ? `<button class="przycisk anulowanie" type="button" data-anuluj="${rezerwacja.id}">Anuluj rezerwację</button>` : ''}
     </li>`;
@@ -458,6 +657,7 @@
   });
   tresc.addEventListener('input', (zdarzenie) => {
     if (zdarzenie.target.closest('#formularz-rezerwacji') && zdarzenie.target.type === 'number') zmianaFormularza();
+    else if (zdarzenie.target.closest('#filtr') && zdarzenie.target.type === 'search') zmianaFiltra();
   });
   tresc.addEventListener('submit', (zdarzenie) => {
     if (zdarzenie.target.id === 'formularz-rezerwacji') wyslij(zdarzenie);
@@ -466,6 +666,24 @@
   tresc.addEventListener('click', (zdarzenie) => {
     const anuluj = zdarzenie.target.closest('[data-anuluj]');
     if (anuluj) { zapytajOAnulowanie(anuluj.dataset.anuluj); return; }
+    if (zdarzenie.target.closest('[data-wyczysc-filtr]')) {
+      const pola = document.getElementById('filtr').elements;
+      ['szukaj', 'skrzydlo', 'poziom'].forEach((nazwa) => { if (pola[nazwa]) pola[nazwa].value = ''; });
+      pola.wolne.checked = false;
+      document.querySelectorAll('#filtr input[name="wyp"]').forEach((pole) => { pole.checked = false; });
+      zmianaFiltra();
+      return;
+    }
+    const pietro = zdarzenie.target.closest('[data-pietro]');
+    if (pietro) { ustawBudynek({ pietro: Number(pietro.dataset.pietro), sala: null }); return; }
+    const sala3d = zdarzenie.target.closest('[data-sala3d]');
+    if (sala3d) {
+      const id = sala3d.dataset.sala3d;
+      ustawBudynek({ sala: salaPoId(id) });
+      const przycisk = document.querySelector(`[data-sala3d="${id}"]`);
+      if (przycisk) przycisk.focus({ preventScroll: true });
+      return;
+    }
     const przejdz = zdarzenie.target.closest('[data-przejdz]');
     if (przejdz) { zdarzenie.preventDefault(); document.getElementById(przejdz.dataset.przejdz).focus(); }
   });
@@ -473,11 +691,17 @@
   szeroki.addEventListener('change', () => { poprzedniWidok = ''; pokaz(); });
 
   // Wczytanie danych
-  fetch('dane/sale.json?wersja=0.0.1')
+  fetch('dane/sale.json?wersja=0.0.4')
     .then((odpowiedz) => { if (!odpowiedz.ok) throw new Error(odpowiedz.status); return odpowiedz.json(); })
     .then((dane) => {
       OTWARCIE = dane.godziny.otwarcie; ZAMKNIECIE = dane.godziny.zamkniecie;
+      if (dane.obiekt) { PIETRA = dane.obiekt.kondygnacje || PIETRA; OBIEKT = dane.obiekt.nazwa || ''; }
       SALE = dane.sale;
+      // Do filtra trafia tylko wyposażenie, które odróżnia sale (bez gniazdek i Wi-Fi, które są wszędzie).
+      const obecne = new Set(SALE.flatMap((sala) => sala.wyposazenie));
+      const rozne = [...obecne].filter((nazwa) => !SALE.every((sala) => sala.wyposazenie.includes(nazwa)));
+      WYPOSAZENIE = [...KOLEJNOSC_WYPOSAZENIA.filter((nazwa) => rozne.includes(nazwa)),
+        ...rozne.filter((nazwa) => !KOLEJNOSC_WYPOSAZENIA.includes(nazwa)).sort()];
       const dzis = new Date();
       ZAJETE = [];
       SALE.forEach((sala) => sala.rezerwacje.forEach((rez) =>

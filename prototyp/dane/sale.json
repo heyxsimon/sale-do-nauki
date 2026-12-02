@@ -1,394 +1,1432 @@
 {
+  "obiekt": {
+    "nazwa": "UKEN, ul. Podchorążych 2, Kraków",
+    "kondygnacje": 6
+  },
   "godziny": {
     "otwarcie": 8,
     "zamkniecie": 20
   },
   "sale": [
     {
-      "id": "a-101",
-      "budynek": "Budynek A",
-      "numer": "101",
-      "pietro": "parter",
-      "pojemnosc": 6,
-      "wyposazenie": [
-        "tablica",
-        "gniazdka",
-        "Wi-Fi"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 10,
-          "do": 12
-        },
-        {
-          "dzien": 0,
-          "od": 15,
-          "do": 16
-        },
-        {
-          "dzien": 1,
-          "od": 8,
-          "do": 10
-        }
-      ]
+      "id": "aula-1", "skrzydlo": "AU", "poziom": 0, "numer": "A1", "nazwa": "Aula 1", "pojemnosc": 180,
+      "wyposazenie": ["projektor", "ekran", "nagłośnienie", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 12}, {"dzien": 0, "od": 14, "do": 16}, {"dzien": 1, "od": 8, "do": 14}]
     },
     {
-      "id": "a-102",
-      "budynek": "Budynek A",
-      "numer": "102",
-      "pietro": "parter",
-      "pojemnosc": 12,
-      "wyposazenie": [
-        "projektor",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi",
-        "klimatyzacja"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 11
-        },
-        {
-          "dzien": 0,
-          "od": 13,
-          "do": 15
-        },
-        {
-          "dzien": 1,
-          "od": 12,
-          "do": 14
-        }
-      ]
+      "id": "aula-2", "skrzydlo": "AU", "poziom": 0, "numer": "A2", "nazwa": "Aula 2", "pojemnosc": 120,
+      "wyposazenie": ["projektor", "ekran", "nagłośnienie", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}, {"dzien": 1, "od": 12, "do": 18}]
     },
     {
-      "id": "a-204",
-      "budynek": "Budynek A",
-      "numer": "204",
-      "pietro": "1. piętro",
-      "pojemnosc": 4,
-      "wyposazenie": [
-        "tablica",
-        "gniazdka",
-        "Wi-Fi"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 12,
-          "do": 14
-        },
-        {
-          "dzien": 2,
-          "od": 9,
-          "do": 11
-        }
-      ]
+      "id": "a-001", "skrzydlo": "A", "poziom": 0, "numer": "001", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 19}]
     },
     {
-      "id": "a-215",
-      "budynek": "Budynek A",
-      "numer": "215",
-      "pietro": "1. piętro",
-      "pojemnosc": 20,
-      "wyposazenie": [
-        "komputery",
-        "projektor",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi",
-        "klimatyzacja"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 12
-        },
-        {
-          "dzien": 0,
-          "od": 14,
-          "do": 18
-        },
-        {
-          "dzien": 1,
-          "od": 10,
-          "do": 16
-        }
-      ]
+      "id": "a-002", "skrzydlo": "A", "poziom": 0, "numer": "002", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 14}, {"dzien": 0, "od": 15, "do": 16}, {"dzien": 2, "od": 8, "do": 9}]
     },
     {
-      "id": "a-301",
-      "budynek": "Budynek A",
-      "numer": "301",
-      "pietro": "2. piętro",
-      "pojemnosc": 8,
-      "wyposazenie": [
-        "flipchart",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 9,
-          "do": 10
-        },
-        {
-          "dzien": 1,
-          "od": 14,
-          "do": 17
-        }
-      ]
+      "id": "a-003", "skrzydlo": "A", "poziom": 0, "numer": "003", "pojemnosc": 6,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 17}, {"dzien": 0, "od": 18, "do": 19}, {"dzien": 2, "od": 13, "do": 16}]
     },
     {
-      "id": "b-01",
-      "budynek": "Biblioteka",
-      "numer": "B1",
-      "pietro": "parter",
-      "pojemnosc": 5,
-      "wyposazenie": [
-        "stoły grupowe",
-        "gniazdka",
-        "Wi-Fi",
-        "cicha strefa"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 10
-        },
-        {
-          "dzien": 0,
-          "od": 16,
-          "do": 20
-        },
-        {
-          "dzien": 1,
-          "od": 8,
-          "do": 12
-        }
-      ]
+      "id": "a-004", "skrzydlo": "A", "poziom": 0, "numer": "004", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 12}]
     },
     {
-      "id": "b-02",
-      "budynek": "Biblioteka",
-      "numer": "B2",
-      "pietro": "parter",
-      "pojemnosc": 5,
-      "wyposazenie": [
-        "stoły grupowe",
-        "gniazdka",
-        "Wi-Fi",
-        "cicha strefa"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 11,
-          "do": 13
-        },
-        {
-          "dzien": 1,
-          "od": 15,
-          "do": 18
-        }
-      ]
+      "id": "a-005", "skrzydlo": "A", "poziom": 0, "numer": "005", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 14}, {"dzien": 1, "od": 8, "do": 9}]
     },
     {
-      "id": "b-12",
-      "budynek": "Biblioteka",
-      "numer": "B12",
-      "pietro": "1. piętro",
-      "pojemnosc": 10,
-      "wyposazenie": [
-        "ekran",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi",
-        "dostęp dla osób z niepełnosprawnościami"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 10,
-          "do": 14
-        },
-        {
-          "dzien": 2,
-          "od": 8,
-          "do": 12
-        }
-      ]
+      "id": "a-006", "skrzydlo": "A", "poziom": 0, "numer": "006", "pojemnosc": 4,
+      "wyposazenie": ["stoły grupowe", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 16}, {"dzien": 0, "od": 16, "do": 18}]
     },
     {
-      "id": "b-20",
-      "budynek": "Biblioteka",
-      "numer": "B20",
-      "pietro": "2. piętro",
-      "pojemnosc": 3,
-      "wyposazenie": [
-        "gniazdka",
-        "Wi-Fi",
-        "cicha strefa"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 13,
-          "do": 17
-        },
-        {
-          "dzien": 1,
-          "od": 9,
-          "do": 11
-        }
-      ]
+      "id": "a-007", "skrzydlo": "A", "poziom": 0, "numer": "007", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
     },
     {
-      "id": "c-010",
-      "budynek": "Budynek C",
-      "numer": "010",
-      "pietro": "parter",
-      "pojemnosc": 30,
-      "wyposazenie": [
-        "projektor",
-        "ekran",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi",
-        "klimatyzacja",
-        "dostęp dla osób z niepełnosprawnościami"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 14
-        },
-        {
-          "dzien": 1,
-          "od": 8,
-          "do": 20
-        }
-      ]
+      "id": "a-008", "skrzydlo": "A", "poziom": 0, "numer": "008", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 16, "do": 19}]
     },
     {
-      "id": "c-105",
-      "budynek": "Budynek C",
-      "numer": "105",
-      "pietro": "1. piętro",
-      "pojemnosc": 8,
-      "wyposazenie": [
-        "tablica",
-        "gniazdka",
-        "Wi-Fi"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 9
-        },
-        {
-          "dzien": 0,
-          "od": 17,
-          "do": 19
-        },
-        {
-          "dzien": 2,
-          "od": 13,
-          "do": 16
-        }
-      ]
+      "id": "a-009", "skrzydlo": "A", "poziom": 0, "numer": "009", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 9, "do": 11}]
     },
     {
-      "id": "c-112",
-      "budynek": "Budynek C",
-      "numer": "112",
-      "pietro": "1. piętro",
-      "pojemnosc": 6,
-      "wyposazenie": [
-        "flipchart",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 12,
-          "do": 15
-        },
-        {
-          "dzien": 1,
-          "od": 8,
-          "do": 9
-        }
-      ]
+      "id": "a-010", "skrzydlo": "A", "poziom": 0, "numer": "010", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 15}, {"dzien": 2, "od": 14, "do": 17}]
     },
     {
-      "id": "c-208",
-      "budynek": "Budynek C",
-      "numer": "208",
-      "pietro": "2. piętro",
-      "pojemnosc": 16,
-      "wyposazenie": [
-        "projektor",
-        "tablica",
-        "gniazdka",
-        "Wi-Fi",
-        "klimatyzacja"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 9,
-          "do": 13
-        },
-        {
-          "dzien": 1,
-          "od": 13,
-          "do": 15
-        }
-      ]
+      "id": "a-011", "skrzydlo": "A", "poziom": 0, "numer": "011", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 12}]
     },
     {
-      "id": "d-03",
-      "budynek": "Budynek D",
-      "numer": "D3",
-      "pietro": "parter",
-      "pojemnosc": 14,
-      "wyposazenie": [
-        "ekran",
-        "flipchart",
-        "gniazdka",
-        "Wi-Fi",
-        "klimatyzacja",
-        "dostęp dla osób z niepełnosprawnościami"
-      ],
-      "rezerwacje": [
-        {
-          "dzien": 0,
-          "od": 8,
-          "do": 10
-        },
-        {
-          "dzien": 0,
-          "od": 18,
-          "do": 20
-        },
-        {
-          "dzien": 1,
-          "od": 11,
-          "do": 13
-        }
-      ]
+      "id": "a-012", "skrzydlo": "A", "poziom": 0, "numer": "012", "pojemnosc": 6,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 11}, {"dzien": 1, "od": 16, "do": 17}]
+    },
+    {
+      "id": "a-013", "skrzydlo": "A", "poziom": 0, "numer": "013", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "a-014", "skrzydlo": "A", "poziom": 0, "numer": "014", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}, {"dzien": 1, "od": 18, "do": 19}]
+    },
+    {
+      "id": "b-015", "skrzydlo": "B", "poziom": 0, "numer": "015", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 15}, {"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "b-016", "skrzydlo": "B", "poziom": 0, "numer": "016", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}, {"dzien": 0, "od": 16, "do": 17}]
+    },
+    {
+      "id": "b-017", "skrzydlo": "B", "poziom": 0, "numer": "017", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "b-018", "skrzydlo": "B", "poziom": 0, "numer": "018", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 17}]
+    },
+    {
+      "id": "b-019", "skrzydlo": "B", "poziom": 0, "numer": "019", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 16}]
+    },
+    {
+      "id": "b-020", "skrzydlo": "B", "poziom": 0, "numer": "020", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}, {"dzien": 0, "od": 17, "do": 20}, {"dzien": 2, "od": 17, "do": 18}]
+    },
+    {
+      "id": "b-021", "skrzydlo": "B", "poziom": 0, "numer": "021", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 0, "od": 13, "do": 15}, {"dzien": 2, "od": 11, "do": 14}]
+    },
+    {
+      "id": "b-022", "skrzydlo": "B", "poziom": 0, "numer": "022", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-023", "skrzydlo": "C", "poziom": 0, "numer": "023", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 11}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "c-024", "skrzydlo": "C", "poziom": 0, "numer": "024", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}, {"dzien": 0, "od": 12, "do": 15}]
+    },
+    {
+      "id": "c-025", "skrzydlo": "C", "poziom": 0, "numer": "025", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}]
+    },
+    {
+      "id": "c-026", "skrzydlo": "C", "poziom": 0, "numer": "026", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 14}]
+    },
+    {
+      "id": "c-027", "skrzydlo": "C", "poziom": 0, "numer": "027", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}, {"dzien": 2, "od": 12, "do": 15}]
+    },
+    {
+      "id": "c-028", "skrzydlo": "C", "poziom": 0, "numer": "028", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 11}, {"dzien": 0, "od": 13, "do": 14}]
+    },
+    {
+      "id": "c-029", "skrzydlo": "C", "poziom": 0, "numer": "029", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 1, "od": 8, "do": 9}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "c-030", "skrzydlo": "C", "poziom": 0, "numer": "030", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}, {"dzien": 2, "od": 14, "do": 17}]
+    },
+    {
+      "id": "c-031", "skrzydlo": "C", "poziom": 0, "numer": "031", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}, {"dzien": 2, "od": 9, "do": 10}]
+    },
+    {
+      "id": "d-032", "skrzydlo": "D", "poziom": 0, "numer": "032", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 15, "do": 17}]
+    },
+    {
+      "id": "d-033", "skrzydlo": "D", "poziom": 0, "numer": "033", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 14}, {"dzien": 1, "od": 12, "do": 13}]
+    },
+    {
+      "id": "d-034", "skrzydlo": "D", "poziom": 0, "numer": "034", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 8, "do": 10}, {"dzien": 2, "od": 13, "do": 15}]
+    },
+    {
+      "id": "d-035", "skrzydlo": "D", "poziom": 0, "numer": "035", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 14}]
+    },
+    {
+      "id": "d-036", "skrzydlo": "D", "poziom": 0, "numer": "036", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}, {"dzien": 2, "od": 10, "do": 11}]
+    },
+    {
+      "id": "d-037", "skrzydlo": "D", "poziom": 0, "numer": "037", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 15, "do": 18}, {"dzien": 1, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-038", "skrzydlo": "D", "poziom": 0, "numer": "038", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 0, "od": 15, "do": 18}, {"dzien": 2, "od": 16, "do": 18}]
+    },
+    {
+      "id": "d-039", "skrzydlo": "D", "poziom": 0, "numer": "039", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 14}, {"dzien": 1, "od": 14, "do": 15}]
+    },
+    {
+      "id": "d-040", "skrzydlo": "D", "poziom": 0, "numer": "040", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-041", "skrzydlo": "D", "poziom": 0, "numer": "041", "pojemnosc": 24,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-042", "skrzydlo": "D", "poziom": 0, "numer": "042", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 11}, {"dzien": 1, "od": 9, "do": 10}]
+    },
+    {
+      "id": "d-043", "skrzydlo": "D", "poziom": 0, "numer": "043", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}, {"dzien": 1, "od": 9, "do": 10}, {"dzien": 2, "od": 11, "do": 12}]
+    },
+    {
+      "id": "d-044", "skrzydlo": "D", "poziom": 0, "numer": "044", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-045", "skrzydlo": "D", "poziom": 0, "numer": "045", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "d-046", "skrzydlo": "D", "poziom": 0, "numer": "046", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}, {"dzien": 2, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-047", "skrzydlo": "D", "poziom": 0, "numer": "047", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "ekran", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 1, "od": 10, "do": 11}, {"dzien": 1, "od": 15, "do": 18}]
+    },
+    {
+      "id": "a-101", "skrzydlo": "A", "poziom": 1, "numer": "101", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}]
+    },
+    {
+      "id": "a-102", "skrzydlo": "A", "poziom": 1, "numer": "102", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-103", "skrzydlo": "A", "poziom": 1, "numer": "103", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 19}]
+    },
+    {
+      "id": "a-104", "skrzydlo": "A", "poziom": 1, "numer": "104", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 13}, {"dzien": 1, "od": 18, "do": 20}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "a-105", "skrzydlo": "A", "poziom": 1, "numer": "105", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 11}]
+    },
+    {
+      "id": "a-106", "skrzydlo": "A", "poziom": 1, "numer": "106", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}]
+    },
+    {
+      "id": "a-107", "skrzydlo": "A", "poziom": 1, "numer": "107", "pojemnosc": 6,
+      "wyposazenie": ["flipchart", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-108", "skrzydlo": "A", "poziom": 1, "numer": "108", "pojemnosc": 8,
+      "wyposazenie": ["gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 13}, {"dzien": 2, "od": 14, "do": 15}]
+    },
+    {
+      "id": "a-109", "skrzydlo": "A", "poziom": 1, "numer": "109", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 14, "do": 15}]
+    },
+    {
+      "id": "a-110", "skrzydlo": "A", "poziom": 1, "numer": "110", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-111", "skrzydlo": "A", "poziom": 1, "numer": "111", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}]
+    },
+    {
+      "id": "a-112", "skrzydlo": "A", "poziom": 1, "numer": "112", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 13}, {"dzien": 2, "od": 10, "do": 12}]
+    },
+    {
+      "id": "a-113", "skrzydlo": "A", "poziom": 1, "numer": "113", "pojemnosc": 6,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 0, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-114", "skrzydlo": "A", "poziom": 1, "numer": "114", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 13}]
+    },
+    {
+      "id": "b-115", "skrzydlo": "B", "poziom": 1, "numer": "115", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 18, "do": 20}]
+    },
+    {
+      "id": "b-116", "skrzydlo": "B", "poziom": 1, "numer": "116", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 18}]
+    },
+    {
+      "id": "b-117", "skrzydlo": "B", "poziom": 1, "numer": "117", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 13, "do": 14}, {"dzien": 2, "od": 10, "do": 13}]
+    },
+    {
+      "id": "b-118", "skrzydlo": "B", "poziom": 1, "numer": "118", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 19}, {"dzien": 1, "od": 16, "do": 18}]
+    },
+    {
+      "id": "b-119", "skrzydlo": "B", "poziom": 1, "numer": "119", "pojemnosc": 8,
+      "wyposazenie": ["gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 10, "do": 11}]
+    },
+    {
+      "id": "b-120", "skrzydlo": "B", "poziom": 1, "numer": "120", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 17}]
+    },
+    {
+      "id": "b-121", "skrzydlo": "B", "poziom": 1, "numer": "121", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 10, "do": 13}, {"dzien": 2, "od": 15, "do": 16}]
+    },
+    {
+      "id": "b-122", "skrzydlo": "B", "poziom": 1, "numer": "122", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}]
+    },
+    {
+      "id": "c-123", "skrzydlo": "C", "poziom": 1, "numer": "123", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 15, "do": 16}]
+    },
+    {
+      "id": "c-124", "skrzydlo": "C", "poziom": 1, "numer": "124", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 8, "do": 10}, {"dzien": 2, "od": 8, "do": 10}, {"dzien": 2, "od": 15, "do": 17}]
+    },
+    {
+      "id": "c-125", "skrzydlo": "C", "poziom": 1, "numer": "125", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}]
+    },
+    {
+      "id": "c-126", "skrzydlo": "C", "poziom": 1, "numer": "126", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-127", "skrzydlo": "C", "poziom": 1, "numer": "127", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 18, "do": 20}]
+    },
+    {
+      "id": "c-128", "skrzydlo": "C", "poziom": 1, "numer": "128", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}, {"dzien": 2, "od": 17, "do": 20}]
+    },
+    {
+      "id": "c-129", "skrzydlo": "C", "poziom": 1, "numer": "129", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 17}]
+    },
+    {
+      "id": "c-130", "skrzydlo": "C", "poziom": 1, "numer": "130", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 0, "od": 16, "do": 17}]
+    },
+    {
+      "id": "c-131", "skrzydlo": "C", "poziom": 1, "numer": "131", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 2, "od": 16, "do": 19}]
+    },
+    {
+      "id": "d-132", "skrzydlo": "D", "poziom": 1, "numer": "132", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 20}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "d-133", "skrzydlo": "D", "poziom": 1, "numer": "133", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 18}]
+    },
+    {
+      "id": "d-134", "skrzydlo": "D", "poziom": 1, "numer": "134", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 0, "od": 12, "do": 13}]
+    },
+    {
+      "id": "d-135", "skrzydlo": "D", "poziom": 1, "numer": "135", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 18}, {"dzien": 1, "od": 13, "do": 15}, {"dzien": 2, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-136", "skrzydlo": "D", "poziom": 1, "numer": "136", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-137", "skrzydlo": "D", "poziom": 1, "numer": "137", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}]
+    },
+    {
+      "id": "d-138", "skrzydlo": "D", "poziom": 1, "numer": "138", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-139", "skrzydlo": "D", "poziom": 1, "numer": "139", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-140", "skrzydlo": "D", "poziom": 1, "numer": "140", "pojemnosc": 30,
+      "wyposazenie": ["komputery", "projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-141", "skrzydlo": "D", "poziom": 1, "numer": "141", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-142", "skrzydlo": "D", "poziom": 1, "numer": "142", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 14, "do": 15}, {"dzien": 1, "od": 16, "do": 17}]
+    },
+    {
+      "id": "d-143", "skrzydlo": "D", "poziom": 1, "numer": "143", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 16}, {"dzien": 2, "od": 10, "do": 13}]
+    },
+    {
+      "id": "d-144", "skrzydlo": "D", "poziom": 1, "numer": "144", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 1, "od": 9, "do": 12}, {"dzien": 2, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-145", "skrzydlo": "D", "poziom": 1, "numer": "145", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-146", "skrzydlo": "D", "poziom": 1, "numer": "146", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 14}]
+    },
+    {
+      "id": "d-147", "skrzydlo": "D", "poziom": 1, "numer": "147", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 14}]
+    },
+    {
+      "id": "a-201", "skrzydlo": "A", "poziom": 2, "numer": "201", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "stoły grupowe", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 16, "do": 19}]
+    },
+    {
+      "id": "a-202", "skrzydlo": "A", "poziom": 2, "numer": "202", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 19}, {"dzien": 2, "od": 16, "do": 19}]
+    },
+    {
+      "id": "a-203", "skrzydlo": "A", "poziom": 2, "numer": "203", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 15, "do": 16}, {"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "a-204", "skrzydlo": "A", "poziom": 2, "numer": "204", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-205", "skrzydlo": "A", "poziom": 2, "numer": "205", "pojemnosc": 6,
+      "wyposazenie": ["flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 11}, {"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "a-206", "skrzydlo": "A", "poziom": 2, "numer": "206", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-207", "skrzydlo": "A", "poziom": 2, "numer": "207", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 18}, {"dzien": 1, "od": 13, "do": 14}]
+    },
+    {
+      "id": "a-208", "skrzydlo": "A", "poziom": 2, "numer": "208", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 20}, {"dzien": 1, "od": 10, "do": 11}]
+    },
+    {
+      "id": "a-209", "skrzydlo": "A", "poziom": 2, "numer": "209", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-210", "skrzydlo": "A", "poziom": 2, "numer": "210", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}]
+    },
+    {
+      "id": "a-211", "skrzydlo": "A", "poziom": 2, "numer": "211", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}, {"dzien": 0, "od": 13, "do": 14}]
+    },
+    {
+      "id": "a-212", "skrzydlo": "A", "poziom": 2, "numer": "212", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}, {"dzien": 2, "od": 13, "do": 14}]
+    },
+    {
+      "id": "a-213", "skrzydlo": "A", "poziom": 2, "numer": "213", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-214", "skrzydlo": "A", "poziom": 2, "numer": "214", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 14}, {"dzien": 2, "od": 11, "do": 12}]
+    },
+    {
+      "id": "b-215", "skrzydlo": "B", "poziom": 2, "numer": "215", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 18}, {"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "b-216", "skrzydlo": "B", "poziom": 2, "numer": "216", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 19}, {"dzien": 1, "od": 9, "do": 12}, {"dzien": 1, "od": 14, "do": 15}]
+    },
+    {
+      "id": "b-217", "skrzydlo": "B", "poziom": 2, "numer": "217", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 11, "do": 14}]
+    },
+    {
+      "id": "b-218", "skrzydlo": "B", "poziom": 2, "numer": "218", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 12, "do": 14}]
+    },
+    {
+      "id": "b-219", "skrzydlo": "B", "poziom": 2, "numer": "219", "pojemnosc": 6,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 18, "do": 19}]
+    },
+    {
+      "id": "b-220", "skrzydlo": "B", "poziom": 2, "numer": "220", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 16}, {"dzien": 1, "od": 8, "do": 11}]
+    },
+    {
+      "id": "b-221", "skrzydlo": "B", "poziom": 2, "numer": "221", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa"],
+      "rezerwacje": [{"dzien": 2, "od": 10, "do": 11}]
+    },
+    {
+      "id": "b-222", "skrzydlo": "B", "poziom": 2, "numer": "222", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 2, "od": 17, "do": 18}]
+    },
+    {
+      "id": "c-223", "skrzydlo": "C", "poziom": 2, "numer": "223", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 20}, {"dzien": 2, "od": 13, "do": 15}]
+    },
+    {
+      "id": "c-224", "skrzydlo": "C", "poziom": 2, "numer": "224", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-225", "skrzydlo": "C", "poziom": 2, "numer": "225", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 14}]
+    },
+    {
+      "id": "c-226", "skrzydlo": "C", "poziom": 2, "numer": "226", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "c-227", "skrzydlo": "C", "poziom": 2, "numer": "227", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 16}, {"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "c-228", "skrzydlo": "C", "poziom": 2, "numer": "228", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 16}, {"dzien": 1, "od": 14, "do": 17}, {"dzien": 2, "od": 8, "do": 10}]
+    },
+    {
+      "id": "c-229", "skrzydlo": "C", "poziom": 2, "numer": "229", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 14}]
+    },
+    {
+      "id": "c-230", "skrzydlo": "C", "poziom": 2, "numer": "230", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 13, "do": 16}]
+    },
+    {
+      "id": "c-231", "skrzydlo": "C", "poziom": 2, "numer": "231", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-232", "skrzydlo": "D", "poziom": 2, "numer": "232", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-233", "skrzydlo": "D", "poziom": 2, "numer": "233", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 14, "do": 16}, {"dzien": 2, "od": 14, "do": 16}]
+    },
+    {
+      "id": "d-234", "skrzydlo": "D", "poziom": 2, "numer": "234", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 18}, {"dzien": 1, "od": 17, "do": 20}]
+    },
+    {
+      "id": "d-235", "skrzydlo": "D", "poziom": 2, "numer": "235", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 1, "od": 18, "do": 19}]
+    },
+    {
+      "id": "d-236", "skrzydlo": "D", "poziom": 2, "numer": "236", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 16, "do": 19}, {"dzien": 2, "od": 12, "do": 15}]
+    },
+    {
+      "id": "d-237", "skrzydlo": "D", "poziom": 2, "numer": "237", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-238", "skrzydlo": "D", "poziom": 2, "numer": "238", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 11}, {"dzien": 0, "od": 16, "do": 17}, {"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "d-239", "skrzydlo": "D", "poziom": 2, "numer": "239", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-240", "skrzydlo": "D", "poziom": 2, "numer": "240", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 17}, {"dzien": 1, "od": 16, "do": 19}, {"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "d-241", "skrzydlo": "D", "poziom": 2, "numer": "241", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-242", "skrzydlo": "D", "poziom": 2, "numer": "242", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 18}, {"dzien": 1, "od": 8, "do": 10}]
+    },
+    {
+      "id": "d-243", "skrzydlo": "D", "poziom": 2, "numer": "243", "pojemnosc": 30,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 0, "od": 14, "do": 17}]
+    },
+    {
+      "id": "d-244", "skrzydlo": "D", "poziom": 2, "numer": "244", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 0, "od": 13, "do": 14}, {"dzien": 2, "od": 16, "do": 18}]
+    },
+    {
+      "id": "d-245", "skrzydlo": "D", "poziom": 2, "numer": "245", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}, {"dzien": 0, "od": 14, "do": 16}, {"dzien": 2, "od": 13, "do": 15}]
+    },
+    {
+      "id": "d-246", "skrzydlo": "D", "poziom": 2, "numer": "246", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-247", "skrzydlo": "D", "poziom": 2, "numer": "247", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 14}, {"dzien": 0, "od": 17, "do": 20}, {"dzien": 2, "od": 9, "do": 10}]
+    },
+    {
+      "id": "a-301", "skrzydlo": "A", "poziom": 3, "numer": "301", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 0, "od": 16, "do": 18}, {"dzien": 2, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-302", "skrzydlo": "A", "poziom": 3, "numer": "302", "pojemnosc": 8,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 12}, {"dzien": 1, "od": 14, "do": 15}, {"dzien": 2, "od": 14, "do": 15}]
+    },
+    {
+      "id": "a-303", "skrzydlo": "A", "poziom": 3, "numer": "303", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-304", "skrzydlo": "A", "poziom": 3, "numer": "304", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 19}, {"dzien": 1, "od": 14, "do": 15}, {"dzien": 2, "od": 13, "do": 15}]
+    },
+    {
+      "id": "a-305", "skrzydlo": "A", "poziom": 3, "numer": "305", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 20}]
+    },
+    {
+      "id": "a-306", "skrzydlo": "A", "poziom": 3, "numer": "306", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 2, "od": 13, "do": 16}]
+    },
+    {
+      "id": "a-307", "skrzydlo": "A", "poziom": 3, "numer": "307", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 16}]
+    },
+    {
+      "id": "a-308", "skrzydlo": "A", "poziom": 3, "numer": "308", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-309", "skrzydlo": "A", "poziom": 3, "numer": "309", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 12, "do": 14}]
+    },
+    {
+      "id": "a-310", "skrzydlo": "A", "poziom": 3, "numer": "310", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}, {"dzien": 0, "od": 18, "do": 20}]
+    },
+    {
+      "id": "a-311", "skrzydlo": "A", "poziom": 3, "numer": "311", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 16}, {"dzien": 1, "od": 12, "do": 13}, {"dzien": 1, "od": 14, "do": 17}]
+    },
+    {
+      "id": "a-312", "skrzydlo": "A", "poziom": 3, "numer": "312", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "a-313", "skrzydlo": "A", "poziom": 3, "numer": "313", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "a-314", "skrzydlo": "A", "poziom": 3, "numer": "314", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}, {"dzien": 0, "od": 14, "do": 16}]
+    },
+    {
+      "id": "b-315", "skrzydlo": "B", "poziom": 3, "numer": "315", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 18}]
+    },
+    {
+      "id": "b-316", "skrzydlo": "B", "poziom": 3, "numer": "316", "pojemnosc": 4,
+      "wyposazenie": ["stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 19}, {"dzien": 2, "od": 10, "do": 13}]
+    },
+    {
+      "id": "b-317", "skrzydlo": "B", "poziom": 3, "numer": "317", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 19}, {"dzien": 1, "od": 16, "do": 18}]
+    },
+    {
+      "id": "b-318", "skrzydlo": "B", "poziom": 3, "numer": "318", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 13}]
+    },
+    {
+      "id": "b-319", "skrzydlo": "B", "poziom": 3, "numer": "319", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 10, "do": 11}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "b-320", "skrzydlo": "B", "poziom": 3, "numer": "320", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 20}]
+    },
+    {
+      "id": "b-321", "skrzydlo": "B", "poziom": 3, "numer": "321", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}]
+    },
+    {
+      "id": "b-322", "skrzydlo": "B", "poziom": 3, "numer": "322", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 14, "do": 17}]
+    },
+    {
+      "id": "c-323", "skrzydlo": "C", "poziom": 3, "numer": "323", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-324", "skrzydlo": "C", "poziom": 3, "numer": "324", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 16, "do": 19}]
+    },
+    {
+      "id": "c-325", "skrzydlo": "C", "poziom": 3, "numer": "325", "pojemnosc": 4,
+      "wyposazenie": ["stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}, {"dzien": 0, "od": 17, "do": 20}, {"dzien": 1, "od": 13, "do": 15}]
+    },
+    {
+      "id": "c-326", "skrzydlo": "C", "poziom": 3, "numer": "326", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-327", "skrzydlo": "C", "poziom": 3, "numer": "327", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}, {"dzien": 2, "od": 8, "do": 10}]
+    },
+    {
+      "id": "c-328", "skrzydlo": "C", "poziom": 3, "numer": "328", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-329", "skrzydlo": "C", "poziom": 3, "numer": "329", "pojemnosc": 8,
+      "wyposazenie": ["gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-330", "skrzydlo": "C", "poziom": 3, "numer": "330", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}, {"dzien": 0, "od": 13, "do": 16}, {"dzien": 0, "od": 18, "do": 20}]
+    },
+    {
+      "id": "c-331", "skrzydlo": "C", "poziom": 3, "numer": "331", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 12}]
+    },
+    {
+      "id": "d-332", "skrzydlo": "D", "poziom": 3, "numer": "332", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 13}, {"dzien": 0, "od": 16, "do": 19}]
+    },
+    {
+      "id": "d-333", "skrzydlo": "D", "poziom": 3, "numer": "333", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 20}, {"dzien": 2, "od": 9, "do": 11}]
+    },
+    {
+      "id": "d-334", "skrzydlo": "D", "poziom": 3, "numer": "334", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 12}]
+    },
+    {
+      "id": "d-335", "skrzydlo": "D", "poziom": 3, "numer": "335", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "d-336", "skrzydlo": "D", "poziom": 3, "numer": "336", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 1, "od": 16, "do": 17}]
+    },
+    {
+      "id": "d-337", "skrzydlo": "D", "poziom": 3, "numer": "337", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 14, "do": 15}]
+    },
+    {
+      "id": "d-338", "skrzydlo": "D", "poziom": 3, "numer": "338", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-339", "skrzydlo": "D", "poziom": 3, "numer": "339", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-340", "skrzydlo": "D", "poziom": 3, "numer": "340", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 13, "do": 16}]
+    },
+    {
+      "id": "d-341", "skrzydlo": "D", "poziom": 3, "numer": "341", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 18}, {"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-342", "skrzydlo": "D", "poziom": 3, "numer": "342", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 14}]
+    },
+    {
+      "id": "d-343", "skrzydlo": "D", "poziom": 3, "numer": "343", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}, {"dzien": 0, "od": 17, "do": 20}, {"dzien": 1, "od": 18, "do": 20}]
+    },
+    {
+      "id": "d-344", "skrzydlo": "D", "poziom": 3, "numer": "344", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}, {"dzien": 2, "od": 14, "do": 16}]
+    },
+    {
+      "id": "d-345", "skrzydlo": "D", "poziom": 3, "numer": "345", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 14, "do": 17}]
+    },
+    {
+      "id": "d-346", "skrzydlo": "D", "poziom": 3, "numer": "346", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 10}]
+    },
+    {
+      "id": "d-347", "skrzydlo": "D", "poziom": 3, "numer": "347", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 16, "do": 19}]
+    },
+    {
+      "id": "a-401", "skrzydlo": "A", "poziom": 4, "numer": "401", "pojemnosc": 10,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 19}, {"dzien": 1, "od": 16, "do": 17}]
+    },
+    {
+      "id": "a-402", "skrzydlo": "A", "poziom": 4, "numer": "402", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "flipchart", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 12}]
+    },
+    {
+      "id": "a-403", "skrzydlo": "A", "poziom": 4, "numer": "403", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-404", "skrzydlo": "A", "poziom": 4, "numer": "404", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 1, "od": 8, "do": 10}]
+    },
+    {
+      "id": "a-405", "skrzydlo": "A", "poziom": 4, "numer": "405", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}]
+    },
+    {
+      "id": "a-406", "skrzydlo": "A", "poziom": 4, "numer": "406", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}]
+    },
+    {
+      "id": "a-407", "skrzydlo": "A", "poziom": 4, "numer": "407", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-408", "skrzydlo": "A", "poziom": 4, "numer": "408", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 16}]
+    },
+    {
+      "id": "a-409", "skrzydlo": "A", "poziom": 4, "numer": "409", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "a-410", "skrzydlo": "A", "poziom": 4, "numer": "410", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 17}, {"dzien": 1, "od": 12, "do": 14}]
+    },
+    {
+      "id": "a-411", "skrzydlo": "A", "poziom": 4, "numer": "411", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-412", "skrzydlo": "A", "poziom": 4, "numer": "412", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 12}, {"dzien": 0, "od": 15, "do": 17}, {"dzien": 0, "od": 17, "do": 18}]
+    },
+    {
+      "id": "a-413", "skrzydlo": "A", "poziom": 4, "numer": "413", "pojemnosc": 6,
+      "wyposazenie": ["gniazdka", "Wi-Fi", "klimatyzacja", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 18, "do": 20}]
+    },
+    {
+      "id": "a-414", "skrzydlo": "A", "poziom": 4, "numer": "414", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 16, "do": 19}]
+    },
+    {
+      "id": "b-415", "skrzydlo": "B", "poziom": 4, "numer": "415", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}, {"dzien": 1, "od": 8, "do": 11}]
+    },
+    {
+      "id": "b-416", "skrzydlo": "B", "poziom": 4, "numer": "416", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 20}]
+    },
+    {
+      "id": "b-417", "skrzydlo": "B", "poziom": 4, "numer": "417", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}, {"dzien": 2, "od": 9, "do": 12}]
+    },
+    {
+      "id": "b-418", "skrzydlo": "B", "poziom": 4, "numer": "418", "pojemnosc": 4,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 18, "do": 19}, {"dzien": 1, "od": 17, "do": 19}]
+    },
+    {
+      "id": "b-419", "skrzydlo": "B", "poziom": 4, "numer": "419", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}, {"dzien": 0, "od": 17, "do": 20}]
+    },
+    {
+      "id": "b-420", "skrzydlo": "B", "poziom": 4, "numer": "420", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 8, "do": 10}]
+    },
+    {
+      "id": "b-421", "skrzydlo": "B", "poziom": 4, "numer": "421", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 1, "od": 9, "do": 12}]
+    },
+    {
+      "id": "b-422", "skrzydlo": "B", "poziom": 4, "numer": "422", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-423", "skrzydlo": "C", "poziom": 4, "numer": "423", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 11}, {"dzien": 0, "od": 12, "do": 13}, {"dzien": 1, "od": 17, "do": 19}]
+    },
+    {
+      "id": "c-424", "skrzydlo": "C", "poziom": 4, "numer": "424", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-425", "skrzydlo": "C", "poziom": 4, "numer": "425", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 11}, {"dzien": 1, "od": 12, "do": 15}]
+    },
+    {
+      "id": "c-426", "skrzydlo": "C", "poziom": 4, "numer": "426", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 11, "do": 12}, {"dzien": 1, "od": 14, "do": 16}]
+    },
+    {
+      "id": "c-427", "skrzydlo": "C", "poziom": 4, "numer": "427", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 2, "od": 16, "do": 17}]
+    },
+    {
+      "id": "c-428", "skrzydlo": "C", "poziom": 4, "numer": "428", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-429", "skrzydlo": "C", "poziom": 4, "numer": "429", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 9, "do": 10}, {"dzien": 2, "od": 11, "do": 12}, {"dzien": 2, "od": 12, "do": 15}]
+    },
+    {
+      "id": "c-430", "skrzydlo": "C", "poziom": 4, "numer": "430", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "c-431", "skrzydlo": "C", "poziom": 4, "numer": "431", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-432", "skrzydlo": "D", "poziom": 4, "numer": "432", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 10}, {"dzien": 0, "od": 15, "do": 17}, {"dzien": 1, "od": 13, "do": 15}]
+    },
+    {
+      "id": "d-433", "skrzydlo": "D", "poziom": 4, "numer": "433", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-434", "skrzydlo": "D", "poziom": 4, "numer": "434", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-435", "skrzydlo": "D", "poziom": 4, "numer": "435", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-436", "skrzydlo": "D", "poziom": 4, "numer": "436", "pojemnosc": 24,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 2, "od": 15, "do": 17}]
+    },
+    {
+      "id": "d-437", "skrzydlo": "D", "poziom": 4, "numer": "437", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 12}]
+    },
+    {
+      "id": "d-438", "skrzydlo": "D", "poziom": 4, "numer": "438", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-439", "skrzydlo": "D", "poziom": 4, "numer": "439", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 11, "do": 12}]
+    },
+    {
+      "id": "d-440", "skrzydlo": "D", "poziom": 4, "numer": "440", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 10}, {"dzien": 1, "od": 9, "do": 12}]
+    },
+    {
+      "id": "d-441", "skrzydlo": "D", "poziom": 4, "numer": "441", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 15, "do": 16}]
+    },
+    {
+      "id": "d-442", "skrzydlo": "D", "poziom": 4, "numer": "442", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 9}, {"dzien": 1, "od": 11, "do": 12}, {"dzien": 1, "od": 12, "do": 14}]
+    },
+    {
+      "id": "d-443", "skrzydlo": "D", "poziom": 4, "numer": "443", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}]
+    },
+    {
+      "id": "d-444", "skrzydlo": "D", "poziom": 4, "numer": "444", "pojemnosc": 30,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}, {"dzien": 2, "od": 15, "do": 16}]
+    },
+    {
+      "id": "d-445", "skrzydlo": "D", "poziom": 4, "numer": "445", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 11, "do": 13}]
+    },
+    {
+      "id": "d-446", "skrzydlo": "D", "poziom": 4, "numer": "446", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-447", "skrzydlo": "D", "poziom": 4, "numer": "447", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}]
+    },
+    {
+      "id": "a-501", "skrzydlo": "A", "poziom": 5, "numer": "501", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 18}, {"dzien": 1, "od": 8, "do": 11}, {"dzien": 1, "od": 15, "do": 17}]
+    },
+    {
+      "id": "a-502", "skrzydlo": "A", "poziom": 5, "numer": "502", "pojemnosc": 4,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 18, "do": 20}]
+    },
+    {
+      "id": "a-503", "skrzydlo": "A", "poziom": 5, "numer": "503", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "a-504", "skrzydlo": "A", "poziom": 5, "numer": "504", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 11}, {"dzien": 1, "od": 8, "do": 9}]
+    },
+    {
+      "id": "a-505", "skrzydlo": "A", "poziom": 5, "numer": "505", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 10, "do": 13}]
+    },
+    {
+      "id": "a-506", "skrzydlo": "A", "poziom": 5, "numer": "506", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 0, "od": 15, "do": 17}]
+    },
+    {
+      "id": "a-507", "skrzydlo": "A", "poziom": 5, "numer": "507", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "a-508", "skrzydlo": "A", "poziom": 5, "numer": "508", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 17}, {"dzien": 1, "od": 12, "do": 13}]
+    },
+    {
+      "id": "a-509", "skrzydlo": "A", "poziom": 5, "numer": "509", "pojemnosc": 10,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 14, "do": 15}]
+    },
+    {
+      "id": "a-510", "skrzydlo": "A", "poziom": 5, "numer": "510", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}]
+    },
+    {
+      "id": "a-511", "skrzydlo": "A", "poziom": 5, "numer": "511", "pojemnosc": 10,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 13, "do": 15}]
+    },
+    {
+      "id": "a-512", "skrzydlo": "A", "poziom": 5, "numer": "512", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 10}]
+    },
+    {
+      "id": "a-513", "skrzydlo": "A", "poziom": 5, "numer": "513", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 17, "do": 18}, {"dzien": 1, "od": 10, "do": 11}]
+    },
+    {
+      "id": "a-514", "skrzydlo": "A", "poziom": 5, "numer": "514", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 0, "od": 11, "do": 13}]
+    },
+    {
+      "id": "b-515", "skrzydlo": "B", "poziom": 5, "numer": "515", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 12}, {"dzien": 1, "od": 13, "do": 14}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "b-516", "skrzydlo": "B", "poziom": 5, "numer": "516", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}]
+    },
+    {
+      "id": "b-517", "skrzydlo": "B", "poziom": 5, "numer": "517", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 10}, {"dzien": 0, "od": 12, "do": 15}]
+    },
+    {
+      "id": "b-518", "skrzydlo": "B", "poziom": 5, "numer": "518", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 1, "od": 11, "do": 13}]
+    },
+    {
+      "id": "b-519", "skrzydlo": "B", "poziom": 5, "numer": "519", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": []
+    },
+    {
+      "id": "b-520", "skrzydlo": "B", "poziom": 5, "numer": "520", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 10, "do": 12}]
+    },
+    {
+      "id": "b-521", "skrzydlo": "B", "poziom": 5, "numer": "521", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "b-522", "skrzydlo": "B", "poziom": 5, "numer": "522", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 11, "do": 13}, {"dzien": 2, "od": 10, "do": 13}]
+    },
+    {
+      "id": "c-523", "skrzydlo": "C", "poziom": 5, "numer": "523", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 13}, {"dzien": 0, "od": 18, "do": 19}]
+    },
+    {
+      "id": "c-524", "skrzydlo": "C", "poziom": 5, "numer": "524", "pojemnosc": 6,
+      "wyposazenie": ["tablica", "stoły grupowe", "gniazdka", "Wi-Fi", "cicha strefa"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 15}, {"dzien": 1, "od": 8, "do": 11}]
+    },
+    {
+      "id": "c-525", "skrzydlo": "C", "poziom": 5, "numer": "525", "pojemnosc": 8,
+      "wyposazenie": ["gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 18}]
+    },
+    {
+      "id": "c-526", "skrzydlo": "C", "poziom": 5, "numer": "526", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 12, "do": 14}]
+    },
+    {
+      "id": "c-527", "skrzydlo": "C", "poziom": 5, "numer": "527", "pojemnosc": 6,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 12}]
+    },
+    {
+      "id": "c-528", "skrzydlo": "C", "poziom": 5, "numer": "528", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 18}]
+    },
+    {
+      "id": "c-529", "skrzydlo": "C", "poziom": 5, "numer": "529", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 10, "do": 11}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "c-530", "skrzydlo": "C", "poziom": 5, "numer": "530", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 11, "do": 14}]
+    },
+    {
+      "id": "c-531", "skrzydlo": "C", "poziom": 5, "numer": "531", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 14, "do": 17}]
+    },
+    {
+      "id": "d-532", "skrzydlo": "D", "poziom": 5, "numer": "532", "pojemnosc": 8,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 12}, {"dzien": 0, "od": 17, "do": 19}]
+    },
+    {
+      "id": "d-533", "skrzydlo": "D", "poziom": 5, "numer": "533", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 2, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-534", "skrzydlo": "D", "poziom": 5, "numer": "534", "pojemnosc": 24,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 15}]
+    },
+    {
+      "id": "d-535", "skrzydlo": "D", "poziom": 5, "numer": "535", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 9, "do": 11}, {"dzien": 2, "od": 15, "do": 18}]
+    },
+    {
+      "id": "d-536", "skrzydlo": "D", "poziom": 5, "numer": "536", "pojemnosc": 12,
+      "wyposazenie": ["projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 11, "do": 14}, {"dzien": 1, "od": 15, "do": 16}, {"dzien": 1, "od": 16, "do": 19}]
+    },
+    {
+      "id": "d-537", "skrzydlo": "D", "poziom": 5, "numer": "537", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 13, "do": 16}, {"dzien": 0, "od": 17, "do": 18}]
+    },
+    {
+      "id": "d-538", "skrzydlo": "D", "poziom": 5, "numer": "538", "pojemnosc": 16,
+      "wyposazenie": ["komputery", "projektor", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-539", "skrzydlo": "D", "poziom": 5, "numer": "539", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 0, "od": 8, "do": 10}]
+    },
+    {
+      "id": "d-540", "skrzydlo": "D", "poziom": 5, "numer": "540", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": []
+    },
+    {
+      "id": "d-541", "skrzydlo": "D", "poziom": 5, "numer": "541", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 1, "od": 8, "do": 11}]
+    },
+    {
+      "id": "d-542", "skrzydlo": "D", "poziom": 5, "numer": "542", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 18}]
+    },
+    {
+      "id": "d-543", "skrzydlo": "D", "poziom": 5, "numer": "543", "pojemnosc": 20,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "dostęp dla osób z niepełnosprawnościami"],
+      "rezerwacje": [{"dzien": 1, "od": 17, "do": 20}]
+    },
+    {
+      "id": "d-544", "skrzydlo": "D", "poziom": 5, "numer": "544", "pojemnosc": 8,
+      "wyposazenie": ["tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 16, "do": 17}, {"dzien": 0, "od": 17, "do": 18}]
+    },
+    {
+      "id": "d-545", "skrzydlo": "D", "poziom": 5, "numer": "545", "pojemnosc": 16,
+      "wyposazenie": ["projektor", "ekran", "tablica", "gniazdka", "Wi-Fi", "klimatyzacja"],
+      "rezerwacje": [{"dzien": 2, "od": 11, "do": 13}]
+    },
+    {
+      "id": "d-546", "skrzydlo": "D", "poziom": 5, "numer": "546", "pojemnosc": 20,
+      "wyposazenie": ["komputery", "projektor", "ekran", "tablica", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 2, "od": 15, "do": 16}]
+    },
+    {
+      "id": "d-547", "skrzydlo": "D", "poziom": 5, "numer": "547", "pojemnosc": 30,
+      "wyposazenie": ["projektor", "ekran", "tablica", "flipchart", "gniazdka", "Wi-Fi"],
+      "rezerwacje": [{"dzien": 0, "od": 15, "do": 17}, {"dzien": 2, "od": 18, "do": 20}]
     }
   ]
 }

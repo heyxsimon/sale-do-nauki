@@ -64,7 +64,7 @@ p { margin: 0 0 .6rem; }
 .pole { margin-bottom: .9rem; }
 label { display: block; margin-bottom: .2rem; }
 .podpowiedz { color: var(--przygaszony); font-size: .9rem; margin: .3rem 0 0; }
-select, input[type="date"], input[type="number"] {
+select, input[type="date"], input[type="number"], input[type="search"] {
   width: 100%; min-height: var(--dotyk); padding: .3rem .6rem; font: inherit; color: var(--tekst);
   background: #fff; border: 2px solid var(--linia); border-radius: 0;
 }
@@ -81,6 +81,15 @@ select, input[type="date"], input[type="number"] {
 /* Filtr */
 .filtr { border: 2px solid var(--linia); padding: .6rem 1rem; }
 .filtr .pole { margin-bottom: .6rem; }
+.wybor { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--dotyk); margin: 0; cursor: pointer; }
+.wybor input { width: 20px; height: 20px; margin: 0; accent-color: #111; }
+.wyposazenie-filtr { margin: .2rem 0 .4rem; }
+.wyposazenie-filtr summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.wyposazenie-filtr .opcje { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 1rem; padding: 0 0 .3rem; }
+.wyposazenie-filtr .wybor { display: flex; min-height: 40px; }
+.wyposazenie-filtr .wybor span { min-width: 0; line-height: 1.2; }
+.wyposazenie-filtr .wybor input { flex: none; }
+.przycisk.maly { min-height: 44px; padding: 0 1rem; }
 .licznik { margin: .7rem 0 .5rem; color: var(--przygaszony); }
 
 /* Lista sal */
@@ -114,6 +123,47 @@ select, input[type="date"], input[type="number"] {
 .rezerwacje { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .rezerwacja { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; }
 
+/* Budynek 3D */
+.budynek { display: grid; gap: 1rem; margin-top: 1rem; }
+.scena { position: relative; height: 62vh; min-height: 380px; max-height: 620px; border: 2px solid var(--linia); background: #e8edf1; overflow: hidden; }
+.scena.laduje::after { content: "Wczytywanie modelu 3D..."; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--przygaszony); }
+.scena-plotno { display: block; touch-action: none; }
+.scena-etykiety { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.winda { position: absolute; top: .6rem; right: .6rem; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 4px; background: rgba(255, 255, 255, .9); border: 2px solid var(--linia); }
+.pietro { width: 44px; height: 44px; font: inherit; font-weight: 700; color: var(--tekst); background: #fff; border: 2px solid var(--linia); cursor: pointer; }
+.pietro:hover { background: var(--pasek); }
+.pietro[aria-pressed="true"] { background: #111; color: #fff; }
+.legenda { position: absolute; left: .6rem; bottom: .6rem; z-index: 2; list-style: none; margin: 0; padding: .3rem .6rem; display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .85rem; background: rgba(255, 255, 255, .9); border: 2px solid var(--linia); }
+.legenda li { display: flex; align-items: center; gap: .35rem; }
+.kolor { display: inline-block; flex: none; width: 14px; height: 14px; border: 1px solid #333; }
+.kolor.wolna { background: #3f9f6b; }
+.kolor.zajeta { background: #9ea4ab; }
+.kolor.mala { background: #d99a2b; }
+.kolor.inne { background: #efece5; }
+.kolor.ukryta { background: #fff; border-style: dashed; }
+.etykieta-sali.ukryta { display: none; }
+.scena-pomoc { position: absolute; left: .6rem; top: .6rem; z-index: 2; margin: 0; padding: .15rem .5rem; font-size: .8rem; color: var(--przygaszony); background: rgba(255, 255, 255, .9); }
+.scena-blad { position: absolute; left: 1rem; right: 4.5rem; top: 3rem; z-index: 3; background: #fff; border: 3px solid var(--blad); padding: .6rem .9rem; }
+.dymek { position: absolute; z-index: 3; pointer-events: none; padding: .25rem .5rem; font-size: .85rem; white-space: nowrap; color: #fff; background: #111; }
+.etykieta-sali { padding: 1px 5px; font-size: 11px; font-weight: 700; color: #111; background: #fff; border: 1px solid #333; }
+.etykieta-sali.wybrana { color: #fff; background: #1a5fb4; border-color: #1a5fb4; }
+.scena-etykiety.daleko .etykieta-sali:not(.wybrana) { display: none; }
+.etykieta-skrzydla { padding: 0 5px; font-size: 12px; font-weight: 700; color: #222; background: rgba(255, 255, 255, .75); }
+.budynek-panel { display: flex; flex-direction: column; min-height: 0; }
+.budynek-panel .licznik { margin-top: 0; }
+.budynek-panel #wybrana-sala { flex: none; padding: .6rem .8rem; }
+.budynek-panel #wybrana-sala h2 { font-size: 1.15rem; }
+.budynek-panel #wybrana-sala p { margin-bottom: .35rem; font-size: .95rem; }
+.budynek-panel #wybrana-sala .przyciski { margin-top: .5rem; gap: .5rem; flex-wrap: nowrap; }
+.budynek-panel #wybrana-sala .przycisk { min-height: 44px; padding: 0 .8rem; }
+.lista-przewijana { position: relative; align-content: start; max-height: 22rem; overflow-y: auto; gap: .4rem; padding: .4rem; border: 2px solid var(--linia); background: #f6f6f6; }
+.budynek-panel button.sala { width: 100%; min-height: 48px; padding: .3rem .7rem; font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.budynek-panel button.sala[aria-pressed="true"] { padding: calc(.3rem - 2px) calc(.7rem - 2px); }
+.sala[aria-pressed="true"] { background: var(--zaznaczenie); border-width: 4px; padding: calc(.5rem - 2px) calc(.9rem - 2px); }
+.naglowek-listy { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+.stan-sali { font-weight: 700; }
+.stan-sali.zajeta, .stan-sali.mala { color: var(--blad); }
+
 dialog { border: 2px solid var(--linia); padding: 1.1rem; max-width: 440px; width: calc(100% - 2rem); }
 dialog::backdrop { background: rgba(0, 0, 0, .5); }
 
@@ -126,7 +176,15 @@ dialog::backdrop { background: rgba(0, 0, 0, .5); }
   .filtr label { margin: 0; white-space: nowrap; }
   .filtr select, .filtr input { width: auto; }
   .filtr input[type="number"] { width: 5rem; }
+  .filtr input[type="search"] { width: 13rem; }
+  .filtr .wyposazenie-filtr { flex-basis: 100%; margin: 0; }
+  .filtr .wyposazenie-filtr .wybor { white-space: normal; }
   .uklad { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
   .uklad .szczegoly { margin-top: 0; position: sticky; top: 1rem; }
   .plan { grid-template-columns: repeat(12, 1fr); }
+  .budynek { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .scena { height: 600px; max-height: none; }
+  .budynek-panel { height: 600px; }
+  .budynek-panel .lista-przewijana { flex: 1; min-height: 120px; max-height: none; }
+  .budynek-panel .podpowiedz { flex: none; }
 }
